@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- visual-html-briefing starter. Replace D, BRAND and the VIEWS render functions. Sample data is illustrative. -->
+<title>Programme name · Product full name</title>
+<style>
+:root{--r:14px}
+[data-theme=dark]{--bg:#090b18;--bgfx:radial-gradient(1100px 560px at 75% -12%,#1c2050 0,transparent 62%);--rail:#0c0f21;--card:#13162b;--card2:#1a1e38;--line:#242947;--line2:#343a66;--text:#eceefb;--muted:#9a9fc2;--dim:#6d7398;--accent:#7c83ff;--accent2:#b3b7ff;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--res:#2dd4bf;--hyp:#c084fc;--stage:#0e1124}
+[data-theme=light]{--bg:#f7f6f2;--bgfx:none;--rail:#fffefa;--card:#fffefa;--card2:#f0f0e9;--line:#e4e5dd;--line2:#cfd1c6;--text:#242622;--muted:#5f645a;--dim:#8a8e83;--accent:#2b2d29;--accent2:#5d6158;--ok:#2f7d4f;--warn:#b7791f;--bad:#c0392b;--res:#0f766e;--hyp:#7c3aed;--stage:#1d1f1b}
+[data-theme=brand]{--bg:#f8f6f2;--bgfx:none;--rail:#fff;--card:#fff;--card2:#f1ede6;--line:#e4ded4;--line2:#cfc6b8;--text:#2b2b2b;--muted:#5c5a55;--dim:#8d877d;--accent:#2b2b2b;--accent2:#6b665e;--ok:#2f7d4f;--warn:#c98a00;--bad:#c65c4a;--res:#0f766e;--hyp:#7c3aed;--stage:#2b2b2b;--brand:#fee600}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:var(--bgfx),var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{display:grid;grid-template-columns:212px minmax(0,1fr);height:100vh}
+/* rail */
+.rail{background:var(--rail);border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 6px}.brand .logo{width:34px;height:34px;border-radius:9px;background:var(--brand,var(--accent));color:#111;display:grid;place-items:center;font-weight:800;font-size:12px}
+.brand b{display:block;font-size:14px}.brand small{color:var(--muted);font-size:11px}
+.nav{display:flex;flex-direction:column;gap:3px}.nav a{display:grid;grid-template-columns:22px 1fr;align-items:center;padding:8px 10px;border-radius:10px;color:var(--text);text-decoration:none;border:1px solid transparent}
+.nav a i{font-style:normal;font-size:10px;color:var(--dim)}.nav a small{display:block;color:var(--dim);font-size:10.5px}.nav a b{font-weight:600;font-size:13px}
+.nav a:hover{background:var(--card)}.nav a.on{background:var(--card2);border-color:var(--line2)}
+.legend{margin-top:auto;border-top:1px solid var(--line);padding:12px 6px 0;display:grid;gap:6px;font-size:11px;color:var(--muted)}
+.full{font-size:10px;color:var(--dim);line-height:1.35}
+/* main */
+.main{overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.top h1{margin:0;font-size:21px}.top p{margin:2px 0 0;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line2);border-radius:9px;padding:6px 11px;font-weight:600;font-size:12px;background:var(--card)}.btn:hover{border-color:var(--accent)}
+.view{display:none;flex-direction:column;gap:12px;flex:1;min-height:0}.view.on{display:flex}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 15px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.kpi.find{border-color:var(--warn)}.kpi.find .v{color:var(--warn)}
+.kpi .l{font-size:11.5px;color:var(--muted);font-weight:600}.kpi .v{font-size:27px;font-weight:750;line-height:1.15}.kpi .c{font-size:11px;color:var(--dim)}
+.micro{display:flex;gap:4px;align-items:flex-end;height:34px}.micro i{width:9px;border-radius:2px;background:var(--accent);opacity:.55}.micro i.hi{background:var(--warn);opacity:1}
+.grid{display:grid;gap:12px;flex:1;min-height:0}.g21{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.g11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.g12{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;min-height:0}
+.ph{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px}.ph h2{margin:0;font-size:15px}.ph p{margin:2px 0 0;color:var(--muted);font-size:12px}.tags{display:flex;gap:5px;flex-shrink:0;align-items:flex-start}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.take{margin-top:10px;padding:8px 11px;border:1px solid var(--line2);border-radius:10px;background:var(--card2);font-size:12px}
+.tag{font-size:10.5px;font-weight:700;border-radius:20px;padding:2px 8px;border:1px solid}.tag.R{color:var(--res);border-color:currentColor}.tag.H{color:var(--hyp);border-color:currentColor}.tag.V{color:var(--warn);border-color:currentColor}
+.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:8px}.lg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* fills */
+.f2{background:var(--accent)}.f1{background:repeating-linear-gradient(135deg,var(--accent) 0 3px,transparent 3px 7px);border:1px solid var(--accent)}.f0{border:1px dashed var(--line2)}
+/* staircase */
+.stairs{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:0 8px;flex:1;min-height:0}.scol{min-height:0}.scol{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.dot{width:12px;height:12px;border-radius:50%}
+.step{width:100%;border-radius:10px 10px 0 0;border:1px solid var(--line2);border-bottom:0;padding:8px;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) calc(var(--a)*100%),transparent),transparent)}.step b{display:block;font-size:17px}.step span{font-size:11px;color:var(--muted)}
+.scol.gap .step{border-color:var(--warn)}.cov{height:22px;border-radius:6px;margin-top:6px;display:grid;place-items:center;font-size:10.5px;font-weight:700}
+/* fit map */
+.fit{display:grid;gap:6px 8px;align-items:center}.fit .hd{font-size:11px;color:var(--muted);text-align:center;font-weight:700}.fit .hd.gap{color:var(--warn)}.fit .seg{height:22px;border-radius:6px}.fit .seg.gap{box-shadow:0 0 0 2px color-mix(in srgb,var(--warn) 40%,transparent)}
+.fit .nm{font-weight:600;font-size:12.5px}
+/* svg */
+svg text{fill:var(--text);font:12px system-ui,sans-serif}.stagebox{background:var(--stage);border-radius:12px;flex:1;min-height:0;display:flex;align-items:center;padding:8px}.stage{width:100%;max-height:100%}
+.stage text{fill:#eceefb}.stage .sl{fill:#fbbf24;font-weight:700;letter-spacing:1.2px;font-size:10.5px}
+.node{cursor:pointer}.node rect{fill:#1b1e33;stroke:#ffffffaa}.node:hover rect{stroke:var(--warn)}
+.edge{fill:none;stroke:#ffffff55;stroke-width:1.4}.edge.opt{stroke-dasharray:4 4}
+/* matrix */
+.mx{display:grid;gap:5px;flex:1;min-height:0}.mx .cell{border-radius:8px;padding:6px 8px;font-size:11px;font-weight:700;border:1px solid;display:grid;place-items:center}
+.c1{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}.c2{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}.c3{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:color-mix(in srgb,var(--bad) 10%,transparent)}.c0{color:var(--dim);border:1px dashed var(--line2)}
+.mx .rl{font-weight:700;font-size:12px;align-self:center}.mx .cl{font-size:11px;color:var(--muted);text-align:center}
+/* queue */
+.q{display:flex;flex-direction:column;gap:8px}.qi{border-left:3px solid var(--bad);padding:4px 0 4px 10px}.qi b{font-size:12.5px}.qi p{margin:2px 0;color:var(--muted);font-size:11.5px}.chip{font-size:10.5px;border-radius:6px;padding:1px 6px;background:var(--card2);margin-right:5px}
+/* drawer + tip */
+#scrim{position:fixed;inset:0;background:#0008;display:none;z-index:9}#scrim.on{display:block}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--card);border-left:1px solid var(--line2);padding:20px;overflow:auto;transform:translateX(105%);transition:transform .2s;z-index:10}#drawer.on{transform:none}
+#drawer h3{margin:0 0 2px}#drawer .k{color:var(--muted);font-size:11.5px}#drawer dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px}#drawer dt{color:var(--muted)}#drawer dd{margin:0}
+#tip{position:fixed;pointer-events:none;background:#111427;color:#eceefb;border:1px solid #343a66;border-radius:8px;padding:6px 9px;font-size:11.5px;max-width:280px;white-space:pre-line;z-index:20;display:none}
+@media (max-width:1100px){.app{grid-template-columns:1fr;height:auto}.rail{flex-direction:row;flex-wrap:wrap}.legend{display:none}.main{overflow:visible}.g21,.g11,.g12{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}.stairs,.stage{min-height:380px}}
+@media print{.rail,.acts{display:none}.app{display:block;height:auto}.main{overflow:visible}.view{display:flex!important;break-after:page;min-height:auto}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){animateMotion{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="rail">
+  <div class="brand"><span class="logo" id="logo">LOGO</span><span><b id="bName"></b><small id="bLine"></small></span></div>
+  <nav class="nav" id="nav" aria-label="Views"></nav>
+  <div class="legend"><span><span class="tag R">Research</span> external evidence</span><span><span class="tag H">Hypothesis</span> our proposal</span><span><span class="tag V">To verify</span> unknown yet</span><div class="full" id="bFull"></div></div>
+ </aside>
+ <main class="main">
+  <div class="top"><div><h1 id="vTitle"></h1><p id="vSub"></p></div><div class="acts"><button class="btn" data-open="sources:0">Sources</button><button class="btn" onclick="print()">Print / PDF</button></div></div>
+  <div id="views"></div>
+ </main>
+</div>
+<div id="scrim"></div><aside id="drawer" role="dialog" aria-modal="true" aria-labelledby="dT"><button class="btn" style="float:right" id="dClose">Close</button><div class="k" id="dK"></div><h3 id="dT"></h3><div id="dB"></div></aside><div id="tip" role="tooltip"></div>
+<script>
+// ---------- DATA (sample – replace) ----------
+const BRAND={name:'Framework',line:'Programme · v0.1',full:'FW = Full Framework Name',logo:'FW'};
+const D={
+ levels:['L0','L1','L2','L3','L4'],levelNames:['Answer','Retrieve','Analyse','Act','Build'],
+ cats:{Ops:'#7c83ff',Risk:'#f472b6',Data:'#22d3ee',Eng:'#a3e635'},
+ items:[['Rewrite email',0,'Ops'],['Translate',0,'Ops'],['Find policy',1,'Risk'],['Summarise meeting',1,'Ops'],['Analyse dataset',2,'Data'],['Compare portfolios',2,'Data'],['Market study',3,'Data'],['Management report',3,'Ops'],['Consolidate reports',3,'Risk'],['Prototype app',4,'Eng'],['Automate workflow',4,'Eng']],
+ tools:[['Tool A','Today',[2,2,1,0,0]],['Tool B','Today',[2,1,2,1,0]],['Candidate C','Next',[2,2,2,2,1]]],
+ authority:['Observe','Advise','Act w/ approval','Act alone'],policy:['1100','1100','1120','1223','2223'],
+ decisions:[['Tool inventory unknown','Licences and modes unverified','Blocks routing','Platform owner'],['Thresholds open','Formal review triggers undecided','Before any A3/A4','Risk']],
+ sources:[['Example source','https://example.org','What it supports']]
+};
+// ---------- HELPERS ----------
+const $=id=>document.getElementById(id),e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TAG={R:'Research',H:'Hypothesis',V:'To verify'},tag=(...k)=>k.map(x=>`<span class="tag ${x}">${TAG[x]}</span>`).join('');
+const panel=(q,sub,tags,body,take)=>`<section class="panel" aria-label="${e(q)}"><div class="ph"><div><h2>${e(q)}</h2><p>${e(sub)}</p></div><div class="tags">${tags}</div></div><div class="body">${body}</div>${take?`<div class="take">${take}</div>`:''}</section>`;
+const kpis=a=>`<div class="kpis">${a.map(([l,v,c,m,find])=>`<div class="kpi ${find?'find':''}"><div><div class="l">${e(l)}</div><div class="v">${e(v)}</div><div class="c">${e(c)}</div></div>${m?`<div class="micro">${m.map((x,i)=>`<i style="height:${x}%" class="${find&&i===find-1?'hi':''}"></i>`).join('')}</div>`:''}</div>`).join('')}</div>`;
+const FIT=['Outside','Partial','Strong'];
+function staircase(gap){const n=D.levels.length,by=D.levels.map((_,h)=>D.items.map((t,i)=>[t,i]).filter(([t])=>t[1]===h));
+ const best=D.levels.map((_,h)=>Math.max(...D.tools.filter(t=>t[1]==='Today').map(t=>t[2][h])));
+ return `<div class="stairs" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${D.levels.map((l,h)=>`<div class="scol ${h===gap?'gap':''}"><div class="dots">${by[h].map(([t,i])=>`<button class="dot" style="background:${D.cats[t[2]]}" data-open="item:${i}" data-tip="${e(t[0]+' · '+t[2])}" aria-label="${e(t[0])}"></button>`).join('')}</div><button class="step" style="height:${26+h*15}%;--a:${.15+h*.1}" data-open="level:${h}"><b>${l}</b><span>${e(D.levelNames[h])} · ${by[h].length}</span></button></div>`).join('')}
+ ${best.map((f,h)=>`<div class="cov f${f}" data-tip="Best tool today: ${FIT[f]}">${f?FIT[f]:'—'}</div>`).join('')}</div><div class="lg">${Object.entries(D.cats).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')}<span>bar = best coverage today</span></div>`}
+function fitMap(gap){const n=D.levels.length;return `<div class="fit" style="grid-template-columns:130px repeat(${n},minmax(0,1fr))"><div></div>${D.levels.map((l,h)=>`<div class="hd ${h===gap?'gap':''}">${l}</div>`).join('')}${D.tools.map(([nm,hz,f])=>`<div class="nm">${e(nm)}<div class="lg" style="margin:0">${hz}</div></div>${f.map((x,h)=>`<div class="seg f${x} ${h===gap?'gap':''}" data-tip="${e(nm+' · '+D.levels[h]+': '+FIT[x])}"></div>`).join('')}`).join('')}</div><div class="lg"><span><i class="f2" style="border-radius:2px"></i>Strong</span><span><i class="f1" style="border-radius:2px"></i>Partial</span><span><i class="f0" style="border-radius:2px"></i>Outside</span></div>`}
+// flow: stages = column labels; nodes {id,s:stageIdx,y:0..1,label,hub?}; edges [from,to,opt?]
+function flow(stages,nodes,edges,animate=true){const W=820,Hh=440,cw=W/stages.length,P={};nodes.forEach(n=>P[n.id]={x:cw*n.s+cw/2,y:50+n.y*(Hh-80)});
+ const path=(a,b)=>{const p=P[a],q=P[b],m=(p.x+q.x)/2;return `M${p.x} ${p.y} C${m} ${p.y},${m} ${q.y},${q.x} ${q.y}`};
+ return `<div class="stagebox"><svg class="stage" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Workflow">${stages.map((s,i)=>`<text class="sl" x="${cw*i+cw/2}" y="26" text-anchor="middle">${e(s.toUpperCase())}</text>`).join('')}
+ ${edges.map(([a,b,o],i)=>`<path id="ed${i}" class="edge ${o?'opt':''}" d="${path(a,b)}"/>${animate&&!o?`<circle r="3.5" fill="#fbbf24"><animateMotion dur="${2+i%3*.6}s" repeatCount="indefinite" begin="${i*.25}s"><mpath href="#ed${i}"/></animateMotion></circle>`:''}`).join('')}
+ ${nodes.map(n=>{const p=P[n.id],w=Math.max(70,n.label.length*7+22);return n.hub?`<g class="node" data-open="node:${n.id}"><circle cx="${p.x}" cy="${p.y}" r="44" fill="#fbbf2433"/><circle cx="${p.x}" cy="${p.y}" r="32" fill="#fbbf24"/><text x="${p.x}" y="${p.y+5}" text-anchor="middle" style="fill:#111;font-weight:700;font-size:14px">${e(n.label)}</text></g>`:`<g class="node" data-open="node:${n.id}"><rect x="${p.x-w/2}" y="${p.y-14}" width="${w}" height="28" rx="8"/><text x="${p.x}" y="${p.y+4}" text-anchor="middle">${e(n.label)}</text></g>`}).join('')}</svg></div>`}
+// sankey: cols = [[{id,label}],[...],[...]], links [[from,to,strength 1|2]]
+function sankey(cols,links,sel){const W=400,Hh=230,NW=112,cx=[0,(W-NW)/2,W-NW],P={};cols.forEach((c,ci)=>c.forEach((n,i)=>P[n.id]={x:cx[ci],y:12+i*(Hh-24)/Math.max(c.length,1),ci}));
+ const on=l=>!sel||l[0]===sel||links.some(k=>k[0]===sel&&k[1]===l[0]);
+ return `<svg viewBox="0 0 ${W} ${Hh}" style="width:100%" role="img" aria-label="Routing">${links.map(l=>{const a=P[l[0]],b=P[l[1]],x1=a.x+NW,x2=b.x,y1=a.y+13,y2=b.y+13,m=(x1+x2)/2;return `<path d="M${x1} ${y1} C${m} ${y1},${m} ${y2},${x2} ${y2}" fill="none" stroke="var(--accent)" stroke-width="${l[2]===2?2.4:1.4}" ${l[2]===1?'stroke-dasharray="4 4"':''} opacity="${on(l)?.9:.12}"/>`}).join('')}
+ ${Object.entries(P).map(([id,p])=>{const n=cols[p.ci].find(x=>x.id===id);return `<g class="${p.ci===0?'node':''}" ${p.ci===0?`data-sel="${id}"`:''}><rect x="${p.x}" y="${p.y}" width="${NW}" height="26" rx="7" fill="var(--card2)" stroke="${id===sel?'var(--accent)':'var(--line2)'}"/><text x="${p.x+8}" y="${p.y+17}">${e(n.label)}</text></g>`}).join('')}</svg>`}
+const POL=['Outside','Standard','Conditional','Formal'];
+function matrix(){return `<div class="mx" style="grid-template-columns:70px repeat(${D.authority.length},minmax(0,1fr));grid-template-rows:auto repeat(${D.levels.length},minmax(0,1fr))"><div></div>${D.authority.map(a=>`<div class="cl">${e(a)}</div>`).join('')}${D.levels.map((l,h)=>`<div class="rl">${l}</div>${D.authority.map((a,j)=>{const c=+D.policy[h][j];return `<button class="cell c${c}" data-tip="${e(l+' × '+a+': '+POL[c])}">${POL[c]}</button>`}).join('')}`).join('')}</div>`}
+function queue(){return `<div class="q">${D.decisions.map(([t,b,bl,o])=>`<div class="qi"><b>${e(t)}</b><p>${e(b)}</p><span class="chip">${e(bl)}</span><span class="chip">Owner: ${e(o)}</span></div>`).join('')}</div>`}
+// ---------- VIEWS (id = hash) ----------
+const state={sel:'p2'};
+const VIEWS=[
+ {id:'overview',nav:'Overview',q:'Where do we stand?',title:'Overview',sub:'Where demand meets capability',render:()=>kpis([['Items mapped',D.items.length,'sample data',[40,55,70,100,60],4],['Levels',D.levels.length,'L0–L4'],['Tools',D.tools.length,'2 today · 1 next'],['Main gap','L3','no strong tool today',null,1]])+
+  `<div class="grid g21">${panel('Where does demand meet our tools?','Items climb the levels; bar = best coverage today',tag('H','V'),staircase(3),'<b>Demand peaks at L3 where coverage is weakest.</b> Test a candidate before building.')}${panel('What needs a decision now?','Open items that block the rollout',tag('V'),queue())}</div>`},
+ {id:'flow',nav:'How it works',q:'How does it run?',title:'How it works',sub:'Request flow and who is routed where',render:()=>
+  `<div class="grid g21">${panel('How does a request flow end to end?','Moving dots = live operation · dashed = optional',tag('H'),flow(['Ask','Orchestrate','Route','Execute','Answer'],[{id:'q',s:0,y:.5,label:'Question'},{id:'llm',s:1,y:.5,label:'LLM',hub:1},{id:'a',s:2,y:.15,label:'A · data only'},{id:'b',s:2,y:.85,label:'B · data + ontology'},{id:'sa',s:3,y:.15,label:'Generate SQL'},{id:'sb',s:3,y:.85,label:'Generate SQL'},{id:'ra',s:4,y:.15,label:'Answer A'},{id:'rb',s:4,y:.85,label:'Answer B'}],[['q','llm'],['llm','a'],['llm','b'],['a','sa'],['b','sb'],['sa','ra'],['sb','rb'],['b','ra',1]]),'<b>Both arms share one orchestrator;</b> only arm B reads the ontology.')}
+  ${panel('Who is routed to which tool?','Click a persona · solid = strong, dotted = partial',tag('H'),`<div id="sk" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0"></div>`)}</div>`,after:drawSankey},
+ {id:'risk',nav:'Governance',q:'Is it safe?',title:'Governance',sub:'Capability is fine when authority stays low',render:()=>
+  `<div class="grid g11">${panel('Which combinations are allowed by default?','Capability level × authority',tag('R','H'),matrix(),'<b>Formal review is driven by authority,</b> not by capability level.')}${panel('Where are we covered?','Fit per tool and level',tag('H','V'),fitMap(3),'<b>No tool in use today is strong at L3;</b> candidate C is.')}</div>`}
+];
+function drawSankey(){const c=[[{id:'p1',label:'P1 · Consumer'},{id:'p2',label:'P2 · Power user'},{id:'p3',label:'P3 · Builder'}],[{id:'w1',label:'Productivity'},{id:'w2',label:'Agentic'},{id:'w3',label:'Studio'}],[{id:'t1',label:'Tool A'},{id:'t2',label:'Tool B'},{id:'t3',label:'Candidate C'}]];
+ const L=[['p1','w1',2],['p2','w1',2],['p2','w2',2],['p3','w3',2],['w1','t1',2],['w1','t3',1],['w2','t3',2],['w3','t2',2]],nm=id=>c.flat().find(n=>n.id===id).label,ws=L.filter(l=>l[0]===state.sel).map(l=>l[1]),ts=[...new Set(L.filter(l=>ws.includes(l[0])).map(l=>nm(l[1])))];
+ $('sk').innerHTML=sankey(c,L,state.sel)+`<div class="take" style="margin-top:auto"><b>${e(nm(state.sel))}</b> → ${ws.map(nm).join(', ')} → ${ts.join(', ')}</div>`}
+// ---------- DRAWERS ----------
+const DR={item:i=>{const t=D.items[i];return[t[0],'Item · '+D.levels[t[1]],`<dl><dt>Level</dt><dd>${D.levels[t[1]]} ${D.levelNames[t[1]]}</dd><dt>Category</dt><dd>${t[2]}</dd></dl>`]},
+ level:h=>[D.levels[h]+' '+D.levelNames[h],'Level',`<p>${D.items.filter(t=>t[1]==h).map(t=>e(t[0])).join('<br>')}</p>`],
+ node:id=>[id,'Flow node','<p>Put the observed detail here (inputs, timing, output).</p>'],
+ sources:()=>['Sources','Evidence',D.sources.map(([n,u,w])=>`<p><a href="${e(u)}" target="_blank" rel="noopener" style="color:var(--accent)">${e(n)}</a><br><small>${e(w)}</small></p>`).join('')]};
+function openD(k){const [t,a]=k.split(':');if(!DR[t])return;const [ti,ki,b]=DR[t](a);$('dT').textContent=ti;$('dK').textContent=ki;$('dB').innerHTML=b;$('drawer').classList.add('on');$('scrim').classList.add('on');$('dClose').focus()}
+const closeD=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on')};
+// ---------- SHELL ----------
+function route(){const id=location.hash.slice(1)||VIEWS[0].id,v=VIEWS.find(x=>x.id===id)||VIEWS[0];
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v.id));document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v.id));
+ $('vTitle').textContent=v.title;$('vSub').textContent=v.sub;v.after&&v.after()}
+$('bName').textContent=BRAND.name;$('bLine').textContent=BRAND.line;$('bFull').textContent=BRAND.full;$('logo').textContent=BRAND.logo;
+$('nav').innerHTML=VIEWS.map((v,i)=>`<a href="#${v.id}"><i>${String(i+1).padStart(2,'0')}</i><span><b>${v.nav}</b><small>${v.q}</small></span></a>`).join('');
+$('views').outerHTML=VIEWS.map(v=>`<section class="view" id="${v.id}">${v.render()}</section>`).join('');
+addEventListener('hashchange',route);route();
+document.addEventListener('click',ev=>{const o=ev.target.closest('[data-open]');if(o)return openD(o.dataset.open);const s=ev.target.closest('[data-sel]');if(s){state.sel=s.dataset.sel;drawSankey()}});
+$('scrim').onclick=closeD;$('dClose').onclick=closeD;addEventListener('keydown',ev=>ev.key==='Escape'&&closeD());
+const tip=$('tip');document.addEventListener('mouseover',ev=>{const t=ev.target.closest('[data-tip]');if(!t){tip.style.display='none';return}tip.textContent=t.dataset.tip;tip.style.display='block'});
+document.addEventListener('mousemove',ev=>{tip.style.left=Math.min(ev.clientX+12,innerWidth-290)+'px';tip.style.top=(ev.clientY+14)+'px'});
+</script>
+</body>
+</html>
