@@ -7,6 +7,7 @@ Personal [Agent Skills](https://agentskills.io) (open `SKILL.md` format) for Git
 | [visual-html-briefing](skills/visual-html-briefing/SKILL.md) | Visual-first single-file HTML for decision-makers: dashboards, explainers, capability maps, workflow flow diagrams. Sketch-first, evidence-labelled, fits one screen, screenshot-verified. |
 
 ## Docs
+- [protected-publishing](docs/protected-publishing/README.md): share an HTML app or dashboard behind a password while the repo stays private (StatiCrypt + Pages, with a `publish.sh` template).
 - [MAC_Quickstart_Public.md](docs/MAC_Quickstart_Public.md): Mac setup, Git/GitHub daily loop and tooling notes (personal details replaced with examples).
 
 ## Install
